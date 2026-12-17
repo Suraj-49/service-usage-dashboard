@@ -1,9 +1,12 @@
+
 const express = require('express');
+const cors = require('cors');
 const usageRoutes = require('./routes/usage');
 
 const app = express();
 const port = process.env.PORT || 3001;
 
+app.use(cors());
 app.use(express.json());
 app.use('/api', usageRoutes);
 
@@ -11,7 +14,11 @@ app.use('/api', usageRoutes);
 app.use((error, req, res, next) => {
   const status = error.status || 500;
   if (status >= 500) console.error(error);
-  res.status(status).json({ error: status === 500 ? 'Unable to process the usage data.' : error.message });
+  res.status(status).json({
+    error: status === 500
+      ? 'Unable to process the usage data.'
+      : error.message
+  });
 });
 
 app.listen(port, () => {
